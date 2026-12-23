@@ -1,0 +1,16 @@
+# Copied into dist/ by the build. Needs mod_rewrite and "AllowOverride All"
+# (or "FileInfo Indexes") for the site's directory in the Apache config.
+
+# Each page is a folder with its own pre-rendered index.html.
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# Unknown addresses fall back to the home page. The "!-d" line is essential:
+# without it /privacy/, /services/ etc. are answered with the home page too.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.html [L]
+</IfModule>

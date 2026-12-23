@@ -15,6 +15,16 @@ if (typeof window !== "undefined") {
     .__VITE_REACT_SSG_STATIC_LOADER_MANIFEST__ ??= {};
 }
 
+// The router only knows clean paths, so opening a page by its file address
+// (/privacy/index.html) would show "404 Not Found". Drop the file name first.
+if (typeof window !== "undefined") {
+  const { pathname, search, hash } = window.location;
+  if (pathname.endsWith("/index.html")) {
+    const clean = pathname.slice(0, -"index.html".length);
+    window.history.replaceState(null, "", clean + search + hash);
+  }
+}
+
 // vite-react-ssg entry: pre-renders each route to static HTML at build time and
 // hydrates on the client. `createRoot` is the contract vite-react-ssg looks for.
 export const createRoot = ViteReactSSG({ routes });
