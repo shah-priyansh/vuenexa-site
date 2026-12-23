@@ -34,7 +34,10 @@ export function SiteInteractions() {
               }
             });
           },
-          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+          // Any visible part counts. A share of the height (it was 12%) can be
+          // taller than the screen on long pages like Privacy, which then
+          // stayed blank on phones.
+          { threshold: 0, rootMargin: "0px 0px -8% 0px" }
         );
         revealTargets.forEach((el) => rio.observe(el));
         cleanups.push(() => rio.disconnect());
